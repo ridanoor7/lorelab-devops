@@ -1,0 +1,51 @@
+# LoreLab: 3-tier app. Start everything with:  docker compose up -d --build
+#   frontend (nginx, port 8080 on your PC) -> backend (Flask API) -> database (PostgreSQL)
+# All three join the private network "lorelab-net"; only the frontend is published to the PC.
+name: lorelab
+
+services:
+  database:
+    build: ./database
+    image: ${DOCKERHUB_USER:-lorelab}/lorelab-database:latest
+    container_name: lorelab-database
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lorelab_lab_password}
+    volumes:
+      - lorelab_db_data:/var/lib/postgresql/data   # data survives container removal
+    networks: [lorelab-net]
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USER:-lorelab}/lorelab-backend:latest
+    container_name: lorelab-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://lorelab:${POSTGRES_PASSWORD:-lorelab_lab_password}@database:5432/lorelab
+    depends_on:
+      database:
+        condition: service_healthy   # wait until PostgreSQL answers pg_isready
+    networks: [lorelab-net]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USER:-lorelab}/lorelab-frontend:latest
+    container_name: lorelab-frontend
+    environment:
+      BACKEND_HOST: backend:5000
+    ports:
+      - "8080:80"                     # open http://localhost:8080
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [lorelab-net]
+    restart: unless-stopped
+
+networks:
+  lorelab-net:
+    name: lorelab-net
+    driver: bridge
+
+volumes:
+  lorelab_db_data:
+    name: lorelab_db_data

@@ -1,0 +1,50 @@
+# Tier 2: Flask API, 2 copies. Reaches the database through the "database" Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: lorelab
+  labels: { app: lorelab, tier: backend }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: lorelab, tier: backend }
+  template:
+    metadata:
+      labels: { app: lorelab, tier: backend }
+    spec:
+      containers:
+        - name: api
+          image: lorelab-backend           # replaced with <dockerhub-user>/lorelab-backend by kustomization.yaml
+          ports:
+            - containerPort: 5000
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: lorelab-db-secret, key: POSTGRES_PASSWORD }
+            - name: DATABASE_URL
+              value: postgresql+psycopg2://lorelab:$(POSTGRES_PASSWORD)@database:5432/lorelab
+          readinessProbe:                  # Ready only when the API can query the database
+            httpGet: { path: /api/health, port: 5000 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: 5000 }
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 4
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend           # nginx in the frontend forwards /api/ to "backend:5000"
+  namespace: lorelab
+spec:
+  type: ClusterIP
+  selector: { app: lorelab, tier: backend }
+  ports:
+    - port: 5000
+      targetPort: 5000

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoreLab | Build Your Own Universe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="home">
+  <nav class="nav">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> LoreLab</a>
+    <span class="nav-note" id="api-status">CONNECTING TO THE ARCHIVE…</span>
+    <a class="nav-link" href="#create-world" id="nav-create">Create a world ↗</a>
+  </nav>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✧</span> YOUR IMAGINATION, ARCHIVED</div>
+      <h1>Every universe<br>begins with <em>a story.</em></h1>
+      <p class="hero-copy">Build enchanted realms, invent unforgettable characters, and collect the artifacts that shape your mythology.</p>
+      <a class="primary-link" href="#create-world">Begin worldbuilding <span>↗</span></a>
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="moon"></div>
+    </section>
+
+    <div class="flash-area" id="flash-area" aria-live="polite"></div>
+
+    <section class="section-head">
+      <div><p class="eyebrow">THE ATLAS</p><h2>Your created universes</h2></div>
+      <span class="count-chip" id="world-count">… WORLDS</span>
+    </section>
+
+    <section class="world-grid" id="world-gallery"></section>
+
+    <section class="create-panel" id="create-world">
+      <div class="create-intro">
+        <p class="eyebrow">A NEW BEGINNING</p>
+        <h2>Give a world<br><em>its first breath.</em></h2>
+        <p>Start with a name and a few words. The details of your universe can grow over time.</p>
+        <div class="mini-stars">✧ &nbsp; ✦ &nbsp; ✧</div>
+      </div>
+      <form class="form-card" id="world-form" novalidate>
+        <label for="world-name">World name</label>
+        <input id="world-name" name="name" maxlength="100" placeholder="e.g. The Kingdom of Elarion">
+        <label for="world-genre">Realm style</label>
+        <select id="world-genre" name="genre">
+          <option>High Fantasy</option><option>Dark Academia</option><option>Mythic Kingdom</option>
+          <option>Cosmic Fantasy</option><option>Enchanted Forest</option><option>Steampunk</option>
+        </select>
+        <label for="world-description">World description</label>
+        <textarea id="world-description" name="description" rows="4" placeholder="A realm where ancient stars whisper to forgotten kings..."></textarea>
+        <button class="primary-button" id="create-world-button" type="submit">Create universe <span>✦</span></button>
+      </form>
+    </section>
+    <footer><span>LORELAB · A WORLD IN EVERY WORD</span><span>Frontend (nginx) → Backend (Flask API) → Database (PostgreSQL)</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

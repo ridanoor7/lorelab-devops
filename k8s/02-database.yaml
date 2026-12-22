@@ -1,0 +1,63 @@
+# Tier 3: PostgreSQL. One pod (a database must not run twice on the same disk), data on a PersistentVolumeClaim.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lorelab-db-data
+  namespace: lorelab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database
+  namespace: lorelab
+  labels: { app: lorelab, tier: database }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: lorelab, tier: database }
+  template:
+    metadata:
+      labels: { app: lorelab, tier: database }
+    spec:
+      containers:
+        - name: postgres
+          image: lorelab-database          # replaced with <dockerhub-user>/lorelab-database by kustomization.yaml
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: lorelab-db-secret, key: POSTGRES_PASSWORD }
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "lorelab", "-d", "lorelab"] }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: lorelab-db-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database          # the backend connects to "database:5432"
+  namespace: lorelab
+spec:
+  type: ClusterIP         # only reachable inside the cluster
+  selector: { app: lorelab, tier: database }
+  ports:
+    - port: 5432
+      targetPort: 5432

@@ -1,0 +1,20 @@
+# Apply everything with:  kubectl apply -k k8s
+# Change "ridanoor7" (3 lines) to your Docker Hub user name. The CI pipeline sets this automatically.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - 01-secret.yaml
+  - 02-database.yaml
+  - 03-backend.yaml
+  - 04-frontend.yaml
+images:
+  - name: lorelab-database
+    newName: ridanoor7/lorelab-database
+    newTag: latest
+  - name: lorelab-backend
+    newName: ridanoor7/lorelab-backend
+    newTag: latest
+  - name: lorelab-frontend
+    newName: ridanoor7/lorelab-frontend
+    newTag: latest

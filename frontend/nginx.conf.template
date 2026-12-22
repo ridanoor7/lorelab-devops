@@ -1,0 +1,24 @@
+# nginx for the LoreLab frontend. ${BACKEND_HOST} is filled in when the container starts
+# (Compose and Kubernetes both call the backend "backend", port 5000).
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # frontend -> backend: every /api/ request is forwarded to the Flask API
+    location /api/ {
+        proxy_pass http://${BACKEND_HOST};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+}

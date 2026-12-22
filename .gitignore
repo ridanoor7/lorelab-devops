@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+*.db
+.venv/
+frontend/dist/
+frontend/node_modules/
+selenium/screenshots/

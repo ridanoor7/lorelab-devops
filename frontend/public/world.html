@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World | LoreLab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="world">
+  <nav class="nav">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> LoreLab</a>
+    <span class="nav-note" id="api-status">UNIVERSE ARCHIVE</span>
+    <a class="nav-link" href="/" id="back-link">← All worlds</a>
+  </nav>
+  <main class="shell detail-shell">
+    <div class="flash-area" id="flash-area" aria-live="polite"></div>
+    <section class="world-banner">
+      <p class="eyebrow">THE CHRONICLES OF</p>
+      <h1 id="world-title">Loading…</h1>
+      <span class="genre-pill" id="world-genre"></span>
+      <p id="world-description"></p>
+      <div class="world-stats" id="world-stats"></div>
+    </section>
+
+    <section class="section-head" id="characters">
+      <div><p class="eyebrow">THE PEOPLE</p><h2>Characters & factions</h2></div>
+      <span class="count-chip" id="character-count">0 CHARACTERS</span>
+    </section>
+    <div class="entity-grid" id="character-list"></div>
+    <section class="add-panel">
+      <div><p class="eyebrow">WRITE A LEGEND</p><h2>Add a character</h2><p class="muted">Characters belong to this universe.</p></div>
+      <form class="entity-form" id="character-form" data-kind="characters" novalidate>
+        <label for="character-name">Character name</label>
+        <input id="character-name" name="name" placeholder="e.g. Lyra Moonfall" maxlength="100">
+        <label for="character-role">Role or title</label>
+        <input id="character-role" name="role" placeholder="e.g. Star Guardian" maxlength="80">
+        <label for="character-faction">Faction</label>
+        <input id="character-faction" name="faction" placeholder="e.g. The Silver Order" maxlength="80">
+        <label for="character-ability">Signature ability</label>
+        <input id="character-ability" name="ability" placeholder="e.g. Moonfire" maxlength="120">
+        <label for="character-description">Character story</label>
+        <textarea id="character-description" name="description" rows="3" placeholder="What makes this character unforgettable?"></textarea>
+        <button class="primary-button" id="add-character-button" type="submit">Add character <span>✦</span></button>
+      </form>
+    </section>
+
+    <section class="section-head" id="locations">
+      <div><p class="eyebrow">THE MAP</p><h2>Places of wonder</h2></div>
+      <span class="count-chip" id="location-count">0 LOCATIONS</span>
+    </section>
+    <div class="entity-grid" id="location-list"></div>
+    <section class="add-panel">
+      <div><p class="eyebrow">DRAW THE MAP</p><h2>Add a location</h2></div>
+      <form class="entity-form" id="location-form" data-kind="locations" novalidate>
+        <label for="location-name">Location name</label><input id="location-name" name="name" maxlength="100">
+        <label for="location-kind">Location type</label><input id="location-kind" name="kind" placeholder="City, forest, castle..." maxlength="80">
+        <label for="location-description">Description</label><textarea id="location-description" name="description" rows="3"></textarea>
+        <button class="primary-button" id="add-location-button" type="submit">Add location <span>⌖</span></button>
+      </form>
+    </section>
+
+    <section class="section-head" id="artifacts">
+      <div><p class="eyebrow">THE RELICS</p><h2>Artifacts & ancient powers</h2></div>
+      <span class="count-chip" id="artifact-count">0 ARTIFACTS</span>
+    </section>
+    <div class="entity-grid" id="artifact-list"></div>
+    <section class="add-panel">
+      <div><p class="eyebrow">THE ARCHIVE</p><h2>Add an artifact</h2></div>
+      <form class="entity-form" id="artifact-form" data-kind="artifacts" novalidate>
+        <label for="artifact-name">Artifact name</label><input id="artifact-name" name="name" maxlength="100">
+        <label for="artifact-power">Power or effect</label><input id="artifact-power" name="power" maxlength="120">
+        <label for="artifact-description">Legend</label><textarea id="artifact-description" name="description" rows="3"></textarea>
+        <button class="primary-button" id="add-artifact-button" type="submit">Archive artifact <span>✦</span></button>
+      </form>
+    </section>
+    <footer><span>LORELAB · UNIVERSE ARCHIVE</span><a href="/">Return to your atlas ↑</a></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

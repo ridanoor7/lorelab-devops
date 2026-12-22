@@ -1,0 +1,10 @@
+{
+  "name": "lorelab-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LoreLab frontend: static HTML/CSS/JS served by nginx",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/app.test.js"
+  }
+}
